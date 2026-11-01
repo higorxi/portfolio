@@ -1,7 +1,7 @@
 export const profile = {
   name: "Higor Giovane",
   role: "Engenheiro de Software",
-  site: "https://portfolio-ahage.vercel.app", // ponytail: troque pelo domínio próprio quando tiver
+  site: "https://higorgiovane.vercel.app", // ponytail: troque pelo domínio próprio quando tiver
   location: "Anápolis, GO",
   summary:
     "Engenheiro de software na Revi. Respondo pelos produtos de catálogo e cashback e pelas integrações que levam a loja do cliente até o WhatsApp.",
