@@ -31,13 +31,14 @@ export function Contact() {
     <section id="contato" className="bg-cobalt py-24 text-white md:py-32">
       <div className="wrap grid gap-14 md:grid-cols-2 md:gap-20">
         <div>
-          <h2 className="display text-5xl md:text-7xl">Procuro uma posição sênior.</h2>
+          <h2 className="display text-5xl md:text-7xl">Vamos trocar uma ideia?</h2>
           <p className="mt-6 max-w-md text-lg text-white/85">
-            Escreva por aqui ou me encontre no{" "}
+            Para projetos freelance ou um papo sobre programação, carreira e produto. Escreva por aqui ou me encontre no{" "}
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="underline decoration-signal decoration-2 underline-offset-4">LinkedIn</a> e no{" "}
             <a href={profile.github} target="_blank" rel="noreferrer" className="underline decoration-signal decoration-2 underline-offset-4">GitHub</a>.
           </p>
-          <a href={`mailto:${profile.email}`} className="mt-8 inline-block break-all text-xl font-semibold underline decoration-signal decoration-2 underline-offset-4">{profile.email}</a>
+          <a href={`mailto:${profile.email}`} className="mt-8 block break-all text-xl font-semibold underline decoration-signal decoration-2 underline-offset-4">{profile.email}</a>
+          <a href={profile.cv} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full border border-white/50 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10">Baixar currículo (PDF)</a>
         </div>
         <form onSubmit={onSubmit} className="space-y-7">
           <label className="block text-sm text-white/80">Seu nome
