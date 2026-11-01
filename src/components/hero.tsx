@@ -1,31 +1,22 @@
-import { CheckCircle2, MessageCircle, Package, Tag, Wallet } from "lucide-react";
+import { CheckCircle2, Wallet } from "lucide-react";
 import { logs, profile, stats } from "@/content/data";
-import { EventChain } from "./event-chain";
+import { NodeMesh } from "./node-mesh";
 import { Parallax } from "./parallax";
 
-// Fundo da hero: grade de pontos que some nas bordas e ícones de e-commerce à deriva.
-const floaters = [
-  { Icon: Package, cls: "left-[58%] top-[44%]", size: 56, r: "10deg", d: "-2s" },
-  { Icon: MessageCircle, cls: "right-[8%] top-[34%]", size: 72, r: "8deg", d: "-4s" },
-  { Icon: Tag, cls: "left-[30%] top-[52%]", size: 48, r: "-8deg", d: "-1s" },
-];
-
+// Fundo da hero: grade de pontos que some nas bordas.
 function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_50%_30%,black_20%,transparent_75%)]" />
-      {floaters.map(({ Icon, cls, size, r, d }, i) => (
-        <Icon key={i} size={size} strokeWidth={1} className={`drift absolute text-white/15 ${cls}`} style={{ "--r": r, animationDelay: d } as React.CSSProperties} />
-      ))}
     </div>
   );
 }
 
 export function Hero() {
   return (
-    <section className="relative isolate bg-cobalt pb-0 pt-16 text-white md:pt-44">
+    <section className="relative isolate bg-cobalt pb-0 pt-16 text-white md:pt-24">
       <Backdrop />
-      <EventChain />
+      <NodeMesh />
       <div className="wrap">
         <h1 className="display text-[clamp(2.4rem,8.2vw,7.5rem)]">
           <span className="block">A compra vira evento.</span>

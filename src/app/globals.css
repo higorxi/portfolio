@@ -75,24 +75,25 @@ body {
   .trace-caret { animation: none; }
 }
 
-/* Cadeia de eventos do fundo da hero */
-@keyframes chain-dot {
-  0.00% { left:8%; top:30px; opacity:1; }
-  7.00% { left:8%; top:30px; opacity:1; }
-  16.67% { left:24%; top:80px; opacity:1; }
-  23.67% { left:24%; top:80px; opacity:1; }
-  33.33% { left:40%; top:30px; opacity:1; }
-  40.33% { left:40%; top:30px; opacity:1; }
-  50.00% { left:56%; top:80px; opacity:1; }
-  57.00% { left:56%; top:80px; opacity:1; }
-  66.67% { left:72%; top:30px; opacity:1; }
-  73.67% { left:72%; top:30px; opacity:1; }
-  83.33% { left:88%; top:80px; opacity:1; }
-  95.00% { left:88%; top:80px; opacity:1; }
-  98.00% { left:88%; top:80px; opacity:0; }
-  100.00% { left:8%; top:30px; opacity:0; }
+/* Malha de nós do fundo da hero: um ciclo de 12s, um salto de ~2s por ligação */
+@keyframes mesh-hop {
+  0% { offset-distance: 0%; opacity: 0; }
+  2% { opacity: 1; }
+  12% { offset-distance: 100%; opacity: 1; }
+  14%, 100% { offset-distance: 100%; opacity: 0; }
 }
-.chain-dot { animation: chain-dot 12s linear infinite; }
-@keyframes chain-node { 0%,100% { background-color: rgba(255,255,255,0.1); transform: translate(-50%,-50%); } 3%,10% { background-color: rgba(255,255,255,0.34); transform: translate(-50%,calc(-50% - 3px)); } }
-.chain-node { animation: chain-node 12s ease-in-out infinite both; }
-@media (prefers-reduced-motion: reduce) { .chain-dot { display: none; } .chain-node { animation: none; } }
+.mesh-packet { offset-rotate: 0deg; animation: mesh-hop 12s linear infinite both; }
+@keyframes mesh-peer {
+  0% { offset-distance: 0%; opacity: 0; }
+  10%, 90% { opacity: 0.8; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.mesh-peer { offset-rotate: 0deg; animation: mesh-peer 6s linear infinite both; }
+@keyframes mesh-ping {
+  0%, 8%, 100% { stroke: rgba(255,255,255,0.35); stroke-width: 1; fill: rgba(255,255,255,0.12); }
+  1.5%, 5% { stroke: #FF6B2C; stroke-width: 2; fill: rgba(255,255,255,0.3); }
+}
+.mesh-card { animation: mesh-ping 12s ease-out infinite both; }
+@keyframes mesh-wake { 0%, 8%, 100% { opacity: 0.5; } 1.5%, 5% { opacity: 1; } }
+.mesh-node { opacity: 0.5; animation: mesh-wake 12s ease-out infinite both; }
+@media (prefers-reduced-motion: reduce) { .mesh-packet, .mesh-peer { display: none; } .mesh-card, .mesh-node { animation: none; } }
