@@ -112,7 +112,7 @@ export const projects: Project[] = [
     title: "UP Connection",
     text: "Freela: clube de negócios com landing page e sistema próprio, com pontos, lojas parceiras, eventos e assinatura recorrente pelo Stripe.",
     stack: "NestJS, Prisma, PostgreSQL, Stripe, Next.js, AWS",
-    image: "/assets/projects/up.jpg",
+    media: "UP",
     url: "https://www.upconnection.app/",
   },
   {
