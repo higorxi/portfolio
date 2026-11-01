@@ -48,6 +48,9 @@ body {
   animation: caret 1s steps(1) infinite;
 }
 
+@keyframes drift { 0%,100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-18px) rotate(calc(var(--r) + 6deg)); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
 @keyframes bubble { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
 .bubble { animation: bubble 0.35s ease-out both; }
 
@@ -66,7 +69,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble, .flow-line { animation: none; }
+  .bubble, .flow-line, .drift { animation: none; }
   html { scroll-behavior: auto; }
   .trace-line { opacity: 1; animation: none; }
   .trace-caret { animation: none; }

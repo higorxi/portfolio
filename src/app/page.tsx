@@ -6,7 +6,7 @@ import { Projects } from "@/components/projects";
 import { Stack } from "@/components/stack";
 import { Writing } from "@/components/writing";
 import { Contact } from "@/components/contact";
-import { CartPlay } from "@/components/cart-play";
+import { CartDemo } from "@/components/cart-demo";
 import { Footer } from "@/components/footer";
 
 export default function Home() {
@@ -23,7 +23,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <CartPlay />
+      <CartDemo />
     </>
   );
 }
