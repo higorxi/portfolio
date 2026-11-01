@@ -1,11 +1,11 @@
-import { CheckCircle2, MessageCircle, Package, ShoppingCart, Tag, Wallet } from "lucide-react";
+import { CheckCircle2, MessageCircle, Package, Tag, Wallet } from "lucide-react";
 import { logs, profile, stats } from "@/content/data";
+import { EventChain } from "./event-chain";
 import { Parallax } from "./parallax";
 
 // Fundo da hero: grade de pontos que some nas bordas e ícones de e-commerce à deriva.
 const floaters = [
-  { Icon: ShoppingCart, cls: "left-[6%] top-[14%]", size: 64, r: "-12deg", d: "0s" },
-  { Icon: Package, cls: "left-[44%] top-[6%]", size: 56, r: "10deg", d: "-2s" },
+  { Icon: Package, cls: "left-[58%] top-[44%]", size: 56, r: "10deg", d: "-2s" },
   { Icon: MessageCircle, cls: "right-[8%] top-[34%]", size: 72, r: "8deg", d: "-4s" },
   { Icon: Tag, cls: "left-[30%] top-[52%]", size: 48, r: "-8deg", d: "-1s" },
 ];
@@ -23,8 +23,9 @@ function Backdrop() {
 
 export function Hero() {
   return (
-    <section className="relative isolate bg-cobalt pb-0 pt-16 text-white md:pt-24">
+    <section className="relative isolate bg-cobalt pb-0 pt-16 text-white md:pt-44">
       <Backdrop />
+      <EventChain />
       <div className="wrap">
         <h1 className="display text-[clamp(2.4rem,8.2vw,7.5rem)]">
           <span className="block">A compra vira evento.</span>

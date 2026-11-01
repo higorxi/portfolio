@@ -74,3 +74,25 @@ body {
   .trace-line { opacity: 1; animation: none; }
   .trace-caret { animation: none; }
 }
+
+/* Cadeia de eventos do fundo da hero */
+@keyframes chain-dot {
+  0.00% { left:8%; top:30px; opacity:1; }
+  7.00% { left:8%; top:30px; opacity:1; }
+  16.67% { left:24%; top:80px; opacity:1; }
+  23.67% { left:24%; top:80px; opacity:1; }
+  33.33% { left:40%; top:30px; opacity:1; }
+  40.33% { left:40%; top:30px; opacity:1; }
+  50.00% { left:56%; top:80px; opacity:1; }
+  57.00% { left:56%; top:80px; opacity:1; }
+  66.67% { left:72%; top:30px; opacity:1; }
+  73.67% { left:72%; top:30px; opacity:1; }
+  83.33% { left:88%; top:80px; opacity:1; }
+  95.00% { left:88%; top:80px; opacity:1; }
+  98.00% { left:88%; top:80px; opacity:0; }
+  100.00% { left:8%; top:30px; opacity:0; }
+}
+.chain-dot { animation: chain-dot 12s linear infinite; }
+@keyframes chain-node { 0%,100% { background-color: rgba(255,255,255,0.1); transform: translate(-50%,-50%); } 3%,10% { background-color: rgba(255,255,255,0.34); transform: translate(-50%,calc(-50% - 3px)); } }
+.chain-node { animation: chain-node 12s ease-in-out infinite both; }
+@media (prefers-reduced-motion: reduce) { .chain-dot { display: none; } .chain-node { animation: none; } }
