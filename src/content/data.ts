@@ -9,6 +9,7 @@ export const profile = {
   github: "https://github.com/higorxi",
   email: "contatohigordev@gmail.com",
   cv: "/pdf/Curriculo_Higor_Giovane.pdf",
+  cvEn: "/pdf/Resume_Higor_Giovane.pdf",
 };
 
 // Fluxo ilustrativo e genérico: não representa dados nem regras reais.

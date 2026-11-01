@@ -38,7 +38,11 @@ export function Contact() {
             <a href={profile.github} target="_blank" rel="noreferrer" className="underline decoration-signal decoration-2 underline-offset-4">GitHub</a>.
           </p>
           <a href={`mailto:${profile.email}`} className="mt-8 block break-all text-xl font-semibold underline decoration-signal decoration-2 underline-offset-4">{profile.email}</a>
-          <a href={profile.cv} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full border border-white/50 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10">Baixar currículo (PDF)</a>
+          <p className="mt-4 flex flex-wrap gap-3">
+            {[["Currículo (PT)", profile.cv], ["Resume (EN)", profile.cvEn]].map(([label, href]) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer" className="rounded-full border border-white/50 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10">{label}</a>
+            ))}
+          </p>
         </div>
         <form onSubmit={onSubmit} className="space-y-7">
           <label className="block text-sm text-white/80">Seu nome
