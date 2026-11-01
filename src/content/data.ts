@@ -37,6 +37,7 @@ export type Job = {
   summary?: string;
   roles: { title: string; period: string }[];
   bullets: string[];
+  tags: string[];
 };
 
 export const jobs: Job[] = [
@@ -46,22 +47,25 @@ export const jobs: Job[] = [
     summary: "CRM e marketing conversacional para e-commerce. Remoto.",
     roles: [{ title: "Desenvolvedor Full Stack Pleno", period: "jan 2025 até hoje" }],
     bullets: [
-      "Responsável pelos produtos de catálogo e cashback.",
-      "NestJS, Prisma, PostgreSQL, filas (BullMQ, RabbitMQ), AWS e painel em React.",
+      "Responsável pelos produtos de catálogo e cashback: milhões em receita gerada, dezenas de milhões em créditos gerenciados e milhares de transações por mês.",
+      "Entrei como a 10ª contratação e hoje a empresa tem mais de 60 pessoas. Participo de decisões de produto e respondo por escalabilidade e ajustes na ferramenta.",
+      "Mais de 30 integrações com plataformas e serviços, em arquitetura orientada a eventos com filas, webhooks e polling.",
     ],
+    tags: ["NestJS", "Prisma", "PostgreSQL", "BullMQ", "RabbitMQ", "Pub/Sub", "BigQuery", "Grafana", "AWS ECS", "React"],
   },
   {
     company: "UCash",
     when: "2024",
-    summary: "Aplicativo de conversão de crédito, com pagamento integrado.",
+    summary: "Aplicativo de conversão de crédito, com pagamento integrado. Remoto.",
     roles: [
       { title: "Desenvolvedor Full Stack Pleno", period: "jul 2024 a jan 2025" },
       { title: "Desenvolvedor Full Stack Júnior", period: "jan a jul 2024" },
     ],
     bullets: [
-      "Promovido a pleno em seis meses. Liderei a recriação do app mobile na web, com Next.js.",
-      "Dashboards de conversão e operação, e refatoração com foco em segurança de dados.",
+      "Promovido a pleno em seis meses. Liderei a recriação do app mobile na web, com Next.js e TypeScript.",
+      "Dashboards de conversão e operação, e refatoração com foco em segurança e integridade de dados.",
     ],
+    tags: ["Next.js", "TypeScript", "React Native", "Node.js", "Redis", "Azure", "Docker"],
   },
   {
     company: "Fábrica de Tecnologias Turing",
@@ -69,12 +73,23 @@ export const jobs: Job[] = [
     summary: "Fábrica de software da UniEVANGÉLICA.",
     roles: [{ title: "Interno Front-end Júnior", period: "set 2023 a jan 2024" }],
     bullets: [
-      "Sistema da clínica de Psicologia da faculdade, em React.",
+      "Sistema de agendamento da clínica de Psicologia da faculdade, em React, e migração de um sistema em Next.js usado no campus.",
     ],
+    tags: ["React", "Next.js"],
+  },
+  {
+    company: "Freelancer",
+    when: "2023",
+    summary: "Projetos pela 99Freelas e por indicação.",
+    roles: [{ title: "Desenvolvedor Freelancer", period: "mai 2023 a jan 2024" }],
+    bullets: [
+      "Extensões de Chrome para WhatsApp, alterações em temas Liquid da Shopify e landing pages.",
+    ],
+    tags: ["JavaScript", "Shopify Liquid", "HTML e CSS"],
   },
 ];
 
-export const before = "Antes: freelancer (extensões Chrome e lojas Shopify) e aprendiz na Ambev.";
+export const before = "Também fui aprendiz na Ambev.";
 
 export const education = {
   course: "Engenharia de Software",

@@ -6,9 +6,9 @@ export function Experience() {
       <div className="wrap">
         <h2 className="display text-5xl md:text-6xl">Trajetória</h2>
         <ol className="relative mt-14 space-y-14 border-l border-cobalt/30 pl-7 md:ml-[11rem] md:pl-12">
-          {jobs.map((job) => (
+          {jobs.map((job, idx) => (
             <li key={job.company} className="relative">
-              <span aria-hidden className="absolute -left-[33px] top-2.5 size-2.5 rounded-full bg-cobalt md:-left-[53px]" />
+              <span aria-hidden className={`absolute -left-[33px] top-2.5 size-2.5 rounded-full md:-left-[53px] ${idx === 0 ? "bg-signal ring-4 ring-signal/25" : "bg-cobalt"}`} />
               <p className="text-sm text-ink/60 md:absolute md:-left-[calc(11rem+3rem)] md:top-1.5 md:w-40 md:text-right">
                 {job.when}
               </p>
@@ -23,6 +23,9 @@ export function Experience() {
               </ul>
               <ul className="mt-4 max-w-[62ch] list-disc space-y-2 pl-5 leading-relaxed text-ink/80 marker:text-cobalt">
                 {job.bullets.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tecnologias">
+                {job.tags.map((t) => <li key={t} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-cobalt ring-1 ring-cobalt/20">{t}</li>)}
               </ul>
             </li>
           ))}
