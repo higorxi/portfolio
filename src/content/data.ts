@@ -94,11 +94,11 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "UP Clube de Negócios",
-    text: "Clube com níveis e pontos, lojas parceiras, eventos, workshops e recompensas, com assinatura recorrente pelo Stripe.",
+    title: "UP Connection",
+    text: "Freela: clube de negócios com landing page e sistema próprio, com pontos, lojas parceiras, eventos e assinatura recorrente pelo Stripe.",
     stack: "NestJS, Prisma, PostgreSQL, Stripe, Next.js, AWS",
     image: "/assets/projects/up.jpg",
-    url: "https://up-clube-de-negocios.vercel.app",
+    url: "https://www.upconnection.app/",
   },
   {
     title: "Quadra Connect",
