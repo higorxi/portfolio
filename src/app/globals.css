@@ -2,206 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 220.9 39.3% 11%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 71.4% 4.1%;
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
 
+body {
+  @apply bg-bg text-zinc-200 antialiased;
+}
+
+::selection {
+  @apply bg-accent/30;
+}
+
+@layer components {
+  .section {
+    @apply mx-auto w-full max-w-5xl px-5 py-20 md:py-28;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+  .h2 {
+    @apply mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl;
+  }
+  .tag {
+    @apply rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: smooth;
-  }
-.page-wrapper {
-  min-height: 100vh;
-  background: linear-gradient(to bottom, #2242B3, #001047);
-  position: relative;
-}
-
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: -2; 
-}
-
-.gradient-background {
-  background: linear-gradient(to bottom, #2242B3, #001047);
-}
-
-.gradient-background-reverse {
-  background: linear-gradient(to bottom, #001047, #2242B3);
-  padding: 2rem 0;
-}
-
-
-
-@keyframes neonPulse {
-  0% {
-    border-color: transparent;
-    box-shadow: 
-      0 0 10px #C79D2A, 
-      0 0 20px #C79D2A, 
-      0 0 30px #C79D2A, 
-      0 0 40px #C79D2A;
-  }
-  50% {
-    border-color: #C79D2A;
-    box-shadow: 
-      0 0 20px #C79D2A, 
-      0 0 30px #C79D2A, 
-      0 0 40px #C79D2A, 
-      0 0 50px #C79D2A, 
-      0 0 60px #C79D2A;
-  }
-  100% {
-    border-color: transparent;
-    box-shadow: 
-      0 0 10px #C79D2A, 
-      0 0 20px #C79D2A, 
-      0 0 30px #C79D2A, 
-      0 0 40px #C79D2A;
-  }
-}
-
-.profile-image-container {
-  position: relative;
-  width: 400px;
-  height: 400px;
-}
-
-.profile-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 15%;
-  transition: transform 0.5s, brightness 0.5s;
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
-}
-
-
-.profile-image-container:hover .overlay {
-  opacity: 0.5;
-}
-
-.overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
-  opacity: 0;
-  transition: opacity 0.5s;
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
-  overflow: hidden;
-}
-.icons-container {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  opacity: 0;
-  z-index: 123;
-  transition: opacity 0.5s;
-}
-
-.profile-image-container:hover .icons-container {
-  opacity: 1;
-}
-
-.icons-container a {
-  color: #FFFFFF;
-  margin: 0 10px;
-  z-index: 123;
-}
-
-.icons-container a:hover {
-  color: #FFD700;
-  z-index: 123;
-}
-
-
-
-
-.marquee {
-  background: #FFD700;
-  color: black;
-  font-size: 1.2em;
-  font-weight: bold;
-  padding: 10px 20px;
-  height: 3.1rem;
-}
-
-  .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 210 20% 98%;
-    --primary-foreground: 220.9 39.3% 11%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-}
-
-@keyframes policeLights {
-  0% { background-color: red; }
-  25% { background-color: blue; }
-  50% { background-color: red; }
-  75% { background-color: blue; }
-  100% { background-color: red; }
-}
-
-.police-lights {
-  animation: policeLights 5s infinite;
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
+    scroll-behavior: auto;
   }
 }

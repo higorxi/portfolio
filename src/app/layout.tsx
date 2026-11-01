@@ -1,24 +1,48 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { profile } from "@/content/data";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/react"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+
+const description = profile.summary;
 
 export const metadata: Metadata = {
-  title: "Higor Giovane - Dev",
-  description: "Criado por um namorado da tecnologia",
+  metadataBase: new URL(profile.site),
+  title: `${profile.name} — ${profile.role}`,
+  description,
+  openGraph: {
+    title: `${profile.name} — ${profile.role}`,
+    description,
+    url: profile.site,
+    type: "website",
+    locale: "pt_BR",
+  },
+  twitter: { card: "summary", title: profile.name, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: profile.site,
+  sameAs: [profile.linkedin, profile.github],
+  address: { "@type": "PostalAddress", addressLocality: "Anápolis", addressRegion: "GO", addressCountry: "BR" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-br">
-      <body className={inter.className}>{children}<Analytics/><SpeedInsights/></body>
+    <html lang="pt-BR" className={`${sans.variable} ${mono.variable}`}>
+      <body className="font-sans">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {children}
+        <Analytics />
+        <SpeedInsights />
+      </body>
     </html>
   );
 }
