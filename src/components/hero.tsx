@@ -6,6 +6,7 @@ import { NodeMesh } from "./node-mesh";
 function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <NodeMesh />
       <div className="absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_50%_30%,black_20%,transparent_75%)]" />
     </div>
   );
@@ -15,8 +16,7 @@ export function Hero() {
   return (
     <section className="relative isolate bg-cobalt pb-0 pt-16 text-white md:pt-24">
       <Backdrop />
-      <NodeMesh />
-      <div className="wrap md:mt-[7rem]">
+      <div className="wrap ">
        <div className="glass rounded-[2rem] px-6 py-8 ring-1 ring-white/30 md:px-12 md:py-12">
         <h1 className="display text-[clamp(2.4rem,6.4vw,6.2rem)]">
           <span className="block">A compra vira evento.</span>
