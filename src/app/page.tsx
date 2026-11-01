@@ -1,8 +1,8 @@
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
+import { Revi } from "@/components/revi";
 import { Experience } from "@/components/experience";
 import { Projects } from "@/components/projects";
-import { Stack } from "@/components/stack";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
@@ -12,9 +12,9 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Revi />
         <Experience />
         <Projects />
-        <Stack />
         <Contact />
       </main>
       <Footer />

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Spline_Sans_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profile } from "@/content/data";
 import "./globals.css";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-sans", axes: ["wdth", "opsz"] });
+const mono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const description = profile.summary;
 

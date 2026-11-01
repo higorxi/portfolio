@@ -4,34 +4,52 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
-  @apply bg-bg text-zinc-200 antialiased;
+  @apply bg-paper text-ink antialiased;
+  font-optical-sizing: auto;
 }
 
 ::selection {
-  @apply bg-accent/30;
+  @apply bg-signal text-ink;
+}
+
+:focus-visible {
+  @apply outline outline-2 outline-offset-4 outline-signal;
 }
 
 @layer components {
-  .section {
-    @apply mx-auto w-full max-w-5xl px-5 py-20 md:py-28;
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
   }
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
-  }
-  .h2 {
-    @apply mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl;
-  }
-  .tag {
-    @apply rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted;
+  /* Título de seção e título de display usam o eixo de largura da fonte */
+  .display {
+    font-variation-settings: "wdth" 88;
+    @apply font-extrabold leading-[0.95] tracking-[-0.025em];
   }
 }
 
+/* Linhas do trace aparecem em sequência, uma única vez, ao carregar */
+@keyframes trace-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+.trace-line {
+  opacity: 0;
+  animation: trace-in 0.4s ease-out forwards;
+  animation-delay: calc(0.6s + var(--i) * 0.75s);
+}
+.trace-caret {
+  animation: caret 1s steps(1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
+  .trace-line { opacity: 1; animation: none; }
+  .trace-caret { animation: none; }
 }

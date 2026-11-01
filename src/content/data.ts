@@ -1,135 +1,153 @@
 export const profile = {
   name: "Higor Giovane",
-  role: "Engenheiro de Software Full Stack",
-  site: "https://higorgiovane.dev", // ponytail: ajuste para o domínio real
-  location: "Anápolis, GO — Brasil",
+  role: "Engenheiro de Software",
+  site: "https://portfolio-ahage.vercel.app", // ponytail: troque pelo domínio próprio quando tiver
+  location: "Anápolis, GO",
   summary:
-    "Engenheiro de software full stack focado em produtos web e mobile com TypeScript, Node.js e Next.js. Hoje lidero a reconstrução da plataforma de conversão de crédito da UCash, com foco em segurança, dados e experiência do usuário.",
+    "Engenheiro de software na Revi. Construo as integrações, filas e regras que ligam a loja virtual do cliente ao WhatsApp dele, com Node.js, NestJS e PostgreSQL.",
   linkedin: "https://www.linkedin.com/in/higor-giovane-mt/",
   github: "https://github.com/higorxi",
   email: "contatohigordev@gmail.com",
   cv: "/pdf/Curriculo_Higor_Giovane_2024.pdf",
 };
 
-export const highlights = [
-  { label: "Stack principal", value: "TypeScript · Node · Next.js" },
-  { label: "Cloud & infra", value: "Azure · Docker · Redis" },
-  { label: "Atuação", value: "Back-end, front-end e mobile" },
+// Exemplo ilustrativo do fluxo que a Revi processa; não são dados reais de clientes.
+export const trace = [
+  { t: "14:02:11", ev: "pedido.pago", detail: "loja VTEX, pedido 48213" },
+  { t: "14:02:11", ev: "fila.recebido", detail: "bullmq, fila cashback" },
+  { t: "14:02:12", ev: "cashback.creditado", detail: "R$ 18,40, expira em 30 dias" },
+  { t: "14:02:13", ev: "whatsapp.enviado", detail: "template pós-compra" },
+];
+
+export const work = [
+  {
+    title: "Integração com as lojas",
+    text: "Conecto VTEX, Shopify e outras plataformas à Revi. Pedidos, clientes e catálogo chegam por webhook e fila, sem duplicar nem perder dado.",
+  },
+  {
+    title: "Cashback",
+    text: "Regras de crédito, expiração e aviso ao cliente final. Quando os números de uma carteira não fecham, eu audito até achar a causa.",
+  },
+  {
+    title: "Revi Tag",
+    text: "O script instalado nas lojas que captura formulários e identificadores de visitantes. Refatorei a linha do tempo de instalação e a normalização dos dados do scraper.",
+  },
+  {
+    title: "Catálogo e WhatsApp",
+    text: "Sincronização do catálogo de produtos com a Meta e integração com a conta do WhatsApp Business de cada cliente.",
+  },
+  {
+    title: "Dados e produção",
+    text: "Importações retroativas de histórico, relatórios em SQL e investigação de incidentes que só aparecem com dado real.",
+  },
 ];
 
 export type Job = {
   company: string;
-  period: string;
+  when: string;
+  summary?: string;
   roles: { title: string; period: string }[];
   bullets: string[];
-  stack: string[];
 };
 
 export const jobs: Job[] = [
   {
+    company: "Revi",
+    when: "2025 até hoje",
+    summary: "Plataforma de marketing de performance pelo WhatsApp para e-commerces. Trabalho remoto.",
+    roles: [{ title: "Desenvolvedor Full Stack Pleno", period: "jan 2025 até hoje" }],
+    bullets: [
+      "Back-end com NestJS, Prisma e PostgreSQL, e painel em React.",
+      "Arquitetura orientada a eventos, com BullMQ, RabbitMQ e Redis para integrações e envios em volume.",
+      "Deploy com Docker e CI/CD na AWS, com foco em observabilidade e alertas.",
+      "Testes automatizados e infraestrutura como código para entregas seguras.",
+    ],
+  },
+  {
     company: "UCash",
-    period: "01/2024 — Presente",
+    when: "2024",
+    summary: "Aplicativo de conversão de crédito, com pagamento integrado.",
     roles: [
-      { title: "Desenvolvedor Full Stack Pleno", period: "07/2024 — Presente" },
-      { title: "Desenvolvedor Full Stack Júnior", period: "01/2024 — 07/2024" },
+      { title: "Desenvolvedor Full Stack Pleno", period: "jul 2024 a jan 2025" },
+      { title: "Desenvolvedor Full Stack Júnior", period: "jan a jul 2024" },
     ],
     bullets: [
-      "Promovido a pleno após seis meses; passei a liderar a recriação, para a web, do sistema mobile de conversão de crédito (Next.js + TypeScript).",
-      "Construí dashboards que centralizam dados de usuários, conversões e métricas operacionais, integrados ao Google Analytics e a serviços Azure.",
-      "Refatorei a base com foco em segurança e integridade de dados, adotando comunicação segura entre serviços (Webhooks e recursos Azure).",
-      "Participei do app mobile de conversão de crédito com pagamento e segurança integrados (Node.js, Express, TypeORM, Redis, Azure, Docker).",
-      "Criei o back-office em React + TypeScript para o suporte localizar e resolver problemas da Central de Ajuda, e o site institucional com SEO.",
+      "Promovido a pleno em seis meses. Liderei a recriação do sistema mobile na web, com Next.js e TypeScript.",
+      "Dashboards de usuários, conversões e operação, com Google Analytics e serviços Azure.",
+      "Refatoração focada em segurança e integridade de dados, com Webhooks e Azure.",
+      "App mobile com pagamento (Node.js, Express, TypeORM, Redis, Docker), site institucional com SEO e back-office em React para o suporte.",
     ],
-    stack: ["TypeScript", "Next.js", "Node.js", "TypeORM", "Redis", "Azure", "Docker"],
   },
   {
-    company: "FTT — Fábrica de Tecnologias Turing",
-    period: "06/2023 — 01/2024",
-    roles: [{ title: "Desenvolvedor Front-end", period: "06/2023 — 01/2024" }],
+    company: "Fábrica de Tecnologias Turing",
+    when: "2023",
+    summary: "Fábrica de software da UniEVANGÉLICA.",
+    roles: [{ title: "Interno Front-end Júnior", period: "set 2023 a jan 2024" }],
     bullets: [
-      "Participei da criação, em React, do sistema de gerenciamento de consultas da clínica de Psicologia da faculdade.",
-      "Migrei e finalizei um sistema em Next.js usado no campus para segurança, com a primeira entrega e melhorias seguintes.",
+      "Sistema de agendamento da clínica de Psicologia da faculdade, em React.",
+      "Migração e entrega de um sistema Next.js usado pela segurança do campus.",
     ],
-    stack: ["React", "Next.js"],
-  },
-  {
-    company: "Freelancer — 99Freelas & Workana",
-    period: "02/2023 — 01/2024",
-    roles: [{ title: "Desenvolvedor Web", period: "02/2023 — 01/2024" }],
-    bullets: [
-      "Landing pages com HTML, CSS e JS e automações de processos no navegador para clientes.",
-    ],
-    stack: ["HTML", "CSS", "JavaScript"],
   },
 ];
 
-export type Project = {
-  title: string;
-  kicker: string;
-  description: string;
-  stack: string[];
-  media?: string; // nome base em /assets/media (mp4 + jpg)
-  image?: string;
-  url?: string;
-  repo?: string;
+export const before = "Antes, atuei como freelancer (99Freelas, extensões Chrome e lojas Shopify) e como aprendiz administrativo na Ambev.";
+
+export const education = {
+  course: "Engenharia de Software",
+  school: "UniEVANGÉLICA, Anápolis",
+  period: "2023 a 2026",
 };
 
-export const featured: Project[] = [
+export type Project = {
+  title: string;
+  text: string;
+  stack: string;
+  media?: string; // base do arquivo em /assets/media (mp4 + jpg)
+  image?: string;
+  url: string;
+};
+
+export const projects: Project[] = [
   {
     title: "UCash",
-    kicker: "Fintech · Mobile + Web",
-    description:
-      "App de conversão de crédito com pagamento e segurança integrados. Atuei no mobile, na API e na recriação da experiência na web.",
-    stack: ["React Native", "Expo", "Node.js", "Express", "Azure", "Docker"],
+    text: "App de conversão de crédito com pagamento e segurança integrados. Atuei no mobile, na API e na recriação para a web.",
+    stack: "React Native, Expo, Node.js, Express, Azure, Docker",
     media: "UCash",
     url: "https://useucash.com.br/",
   },
   {
     title: "Encontre Já",
-    kicker: "Marketplace de serviços",
-    description:
-      "Plataforma que lista prestadores de serviço informais e aproxima quem precisa de quem oferece, com front em Next.js e back-end em Java.",
-    stack: ["Next.js", "TypeScript", "Java", "Azure", "Docker"],
+    text: "Plataforma que aproxima prestadores de serviço informais de quem precisa deles. Front em Next.js, back-end em Java.",
+    stack: "Next.js, TypeScript, Java, Azure, Docker",
     media: "EncontreJa",
     url: "https://useencontreja.com.br/",
   },
   {
     title: "Portal Consulta Brasil",
-    kicker: "Plataforma de dados",
-    description:
-      "Sistema de consulta e integração com a base de dados do Consulta Brasil, com API em Nest.js, pagamentos e webhooks.",
-    stack: ["Nest.js", "PostgreSQL", "Azure", "Webhooks"],
+    text: "Consulta e integração com a base do Consulta Brasil, com pagamentos e webhooks.",
+    stack: "Nest.js, PostgreSQL, Azure",
     media: "ConsultaBrasil",
     url: "https://www.portalconsultabrasil.com/",
   },
   {
-    title: "Dashboard Ambev — Hackathon",
-    kicker: "Dados · Indústria",
-    description:
-      "Dashboard para visualizar perdas, lotes e SKUs e ajudar a maximizar a produção da Ambev Anápolis, desenvolvida em hackathon.",
-    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
+    title: "Dashboard Ambev",
+    text: "Painel de perdas, lotes e SKUs para maximizar a produção da Ambev Anápolis. Feito em hackathon.",
+    stack: "Next.js, TypeScript, Node.js, PostgreSQL",
     image: "/assets/projects/hackaton.png",
     url: "https://dashboard-hackaton.vercel.app/",
   },
   {
     title: "Cidade Alta",
-    kicker: "API + Web",
-    description: "API em Nest.js e interface web em React para o projeto Cidade Alta.",
-    stack: ["React", "TypeScript", "Nest.js", "PostgreSQL", "Azure"],
+    text: "API em Nest.js e interface web em React.",
+    stack: "React, TypeScript, Nest.js, PostgreSQL, Azure",
     media: "CidadeAlta",
     url: "https://cidadealta.vercel.app/login",
   },
 ];
 
-export const others = [
-  { title: "Clube 2 de Junho", note: "Landing page + reserva e pagamento", url: "https://higorxi.github.io/clube2dejunho-LP/" },
-  { title: "E-paper", note: "Desafio técnico: gestão de documentos", url: "https://front-end-rlv.vercel.app/" },
-  { title: "ToDo List", note: "Desafio técnico em React", url: "https://legaplan.vercel.app/" },
-];
-
 export const stack = [
-  { group: "Linguagens", items: ["TypeScript", "JavaScript", "Java", "SQL"] },
-  { group: "Back-end", items: ["Node.js", "Nest.js", "Express", "TypeORM", "PostgreSQL", "Redis"] },
-  { group: "Front-end & mobile", items: ["React", "Next.js", "React Native", "Expo", "Tailwind"] },
-  { group: "Cloud & DevOps", items: ["Azure", "Docker", "Git", "Vercel", "Webhooks"] },
+  { group: "Back-end", items: "Node.js, TypeScript, NestJS, Prisma, TypeORM, PostgreSQL, Redis" },
+  { group: "Mensageria", items: "BullMQ, RabbitMQ, Kafka, webhooks" },
+  { group: "Front-end e mobile", items: "React, Next.js, React Native, Expo, Tailwind" },
+  { group: "Infra", items: "AWS, Azure, Docker, CI/CD, Terraform" },
 ];

@@ -2,10 +2,10 @@ import { profile } from "@/content/data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-muted">
-        <p>© {new Date().getFullYear()} {profile.name}</p>
-        <p className="font-mono text-xs">Next.js · Tailwind · Vercel</p>
+    <footer className="bg-ink text-paper/60">
+      <div className="wrap flex flex-wrap justify-between gap-3 py-8 text-sm">
+        <p>© {new Date().getFullYear()} {profile.name}, {profile.location}</p>
+        <p>Feito com Next.js e Tailwind</p>
       </div>
     </footer>
   );
