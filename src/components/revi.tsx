@@ -1,5 +1,7 @@
-import { Code2, Compass, TrendingUp } from "lucide-react";
-import { FlowDemo } from "./flow-demo";
+import { Activity, BookOpenText, Code2, Compass, Container, Database, Radio, ShieldCheck, TrendingUp } from "lucide-react";
+import { tools } from "@/content/data";
+
+const toolIcons = { docs: BookOpenText, observability: Activity, data: Database, pubsub: Radio, containers: Container, safe: ShieldCheck } as const;
 
 const how = [
   {
@@ -37,7 +39,21 @@ export function Revi() {
         ))}
       </ul>
 
-      <div className="mt-24"><FlowDemo /></div>
+      <h3 className="display mt-28 text-4xl md:text-5xl">Ferramentas e cuidados do dia a dia</h3>
+      <ul className="mt-10 divide-y divide-rule border-y border-rule">
+        {tools.map((t) => {
+          const Icon = toolIcons[t.icon as keyof typeof toolIcons];
+          return (
+            <li key={t.name} className="grid items-start gap-3 py-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-10">
+              <p className="flex items-center gap-3 text-xl font-bold tracking-tight md:text-2xl">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sky text-cobalt"><Icon size={20} strokeWidth={1.75} /></span>
+                {t.name}
+              </p>
+              <p className="max-w-[62ch] leading-relaxed text-ink/75">{t.text}</p>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

@@ -88,45 +88,63 @@ export type Project = {
   stack: string;
   media?: string; // base do arquivo em /assets/media (mp4 + jpg)
   image?: string;
-  url: string;
+  url?: string; // sem url = sem link público
+  offline?: boolean;
 };
 
 export const projects: Project[] = [
   {
+    title: "UP Clube de Negócios",
+    text: "Clube com níveis e pontos, lojas parceiras, eventos, workshops e recompensas, com assinatura recorrente pelo Stripe.",
+    stack: "NestJS, Prisma, PostgreSQL, Stripe, Next.js, AWS",
+    image: "/assets/projects/up.jpg",
+    url: "https://up-clube-de-negocios.vercel.app",
+  },
+  {
+    title: "Quadra Connect",
+    text: "Plataforma de locação de quadras esportivas: API que autentica locadores e clientes e processa tarefas assíncronas, e painel de gestão para os locadores.",
+    stack: "NestJS, Prisma, PostgreSQL, React, Vite",
+    image: "/assets/projects/quadra.jpg",
+    url: "https://quadra-connect-admin.vercel.app",
+  },
+  {
     title: "UCash",
-    text: "App de conversão de crédito. Mobile, API e versão web.",
+    text: "App de conversão de crédito com pagamento. Mobile, API e versão web.",
     stack: "React Native, Expo, Node.js, Express, Azure, Docker",
     media: "UCash",
-    url: "https://useucash.com.br/",
+    offline: true,
   },
   {
     title: "Encontre Já",
     text: "Marketplace de prestadores de serviço informais.",
     stack: "Next.js, TypeScript, Java, Azure, Docker",
     media: "EncontreJa",
-    url: "https://useencontreja.com.br/",
+    offline: true,
   },
   {
     title: "Portal Consulta Brasil",
     text: "Consulta e integração de dados, com pagamentos e webhooks.",
     stack: "Nest.js, PostgreSQL, Azure",
     media: "ConsultaBrasil",
-    url: "https://www.portalconsultabrasil.com/",
+    offline: true,
   },
-  {
-    title: "Dashboard Ambev",
-    text: "Painel de perdas e lotes da Ambev Anápolis, feito em hackathon.",
-    stack: "Next.js, TypeScript, Node.js, PostgreSQL",
-    image: "/assets/projects/hackaton.png",
-    url: "https://dashboard-hackaton.vercel.app/",
-  },
-  {
-    title: "Cidade Alta",
-    text: "API em Nest.js e interface em React.",
-    stack: "React, TypeScript, Nest.js, PostgreSQL, Azure",
-    media: "CidadeAlta",
-    url: "https://cidadealta.vercel.app/login",
-  },
+];
+
+export const others = [
+  { title: "Dashboard Ambev", note: "Perdas e lotes, em hackathon", url: "https://dashboard-hackaton.vercel.app/" },
+  { title: "Cidade Alta", note: "API em Nest.js e web em React", url: "https://cidadealta.vercel.app/login" },
+  { title: "Clube 2 de Junho", note: "Landing page com reserva e pagamento", url: "https://higorxi.github.io/clube2dejunho-LP/" },
+  { title: "E-paper", note: "Desafio técnico de gestão de documentos", url: "https://front-end-rlv.vercel.app/" },
+  { title: "ToDo List", note: "Desafio técnico em React", url: "https://legaplan.vercel.app/" },
+];
+
+export const tools = [
+  { icon: "docs", name: "APIs de terceiros", text: "Leio a documentação de plataformas e serviços e transformo em integrações estáveis, tratando autenticação, limites de taxa e falhas." },
+  { icon: "observability", name: "Grafana", text: "Observabilidade com dashboards e alertas, para saber que algo quebrou antes de o cliente perceber." },
+  { icon: "data", name: "BigQuery", text: "Análise dos eventos que a Revi Tag captura nas lojas, em escala de dados." },
+  { icon: "pubsub", name: "Pub/Sub", text: "Mensageria para desacoplar quem produz o evento de quem o processa, junto com BullMQ e RabbitMQ." },
+  { icon: "containers", name: "AWS ECS", text: "Serviços em contêineres com deploy automatizado, Docker e CI/CD." },
+  { icon: "safe", name: "Mudanças seguras", text: "O código roda em centenas de lojas ao mesmo tempo. Planejo cada mudança para não quebrar nenhuma: testes, compatibilidade com o que já está no ar e monitoramento depois do deploy." },
 ];
 
 export const stack = [
