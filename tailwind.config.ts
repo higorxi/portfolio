@@ -7,6 +7,7 @@ const config: Config = {
       colors: {
         cobalt: "#2536F0",
         ink: "#0A0D24",
+        sky: "#E1E7FF",
         paper: "#F2F5FA",
         rule: "#C9D0E2",
         signal: "#FF6B2C",

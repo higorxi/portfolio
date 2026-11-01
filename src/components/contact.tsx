@@ -31,9 +31,9 @@ export function Contact() {
     <section id="contato" className="bg-cobalt py-24 text-white md:py-32">
       <div className="wrap grid gap-14 md:grid-cols-2 md:gap-20">
         <div>
-          <h2 className="display text-5xl md:text-7xl">Vamos conversar sobre uma vaga sênior?</h2>
+          <h2 className="display text-5xl md:text-7xl">Procuro uma posição sênior.</h2>
           <p className="mt-6 max-w-md text-lg text-white/85">
-            Respondo pelo e-mail em até um dia útil. Também estou no{" "}
+            Escreva por aqui ou me encontre no{" "}
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="underline decoration-signal decoration-2 underline-offset-4">LinkedIn</a> e no{" "}
             <a href={profile.github} target="_blank" rel="noreferrer" className="underline decoration-signal decoration-2 underline-offset-4">GitHub</a>.
           </p>
