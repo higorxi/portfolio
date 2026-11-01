@@ -17,7 +17,7 @@ const how = [
   {
     Icon: TrendingUp,
     title: "Escala",
-    text: "Entrei como a 10ª contratação e a Revi está chegando a 65 pessoas. Passei pela captação e aprendi a tomar decisões que aguentam o volume de amanhã, com grandes marcas e muitos dados.",
+    text: "Entrei como a 10ª contratação e hoje a Revi tem mais de 60 pessoas. Participo de decisões de produto, respondo por escalabilidade e ajustes na ferramenta e vivo o dia a dia real de uma startup, com captação, grandes marcas e muitos dados.",
   },
 ];
 
