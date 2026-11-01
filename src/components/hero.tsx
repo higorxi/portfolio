@@ -14,7 +14,7 @@ function Backdrop() {
 
 export function Hero() {
   return (
-    <section className="relative isolate bg-cobalt pb-0 pt-16 text-white md:pt-24">
+    <section className="relative isolate bg-cobalt pb-0 pt-28 text-white md:pt-32">
       <Backdrop />
       <div className="wrap ">
        <div className="glass rounded-[2rem] px-6 py-8 ring-1 ring-white/30 md:px-12 md:py-12">
