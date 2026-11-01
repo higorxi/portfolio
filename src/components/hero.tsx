@@ -30,9 +30,6 @@ export function Hero() {
             ))}
             <li aria-hidden className="trace-caret text-signal">_</li>
           </ol>
-          <figcaption className="border-t border-white/10 px-5 py-3 text-xs text-[#8C95C9] md:px-8">
-            Exemplo ilustrativo do caminho de um pedido dentro da Revi.
-          </figcaption>
         </figure>
       </div>
     </section>

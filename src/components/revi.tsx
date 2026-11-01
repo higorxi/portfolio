@@ -1,15 +1,49 @@
+import { Boxes, PlugZap, ScanLine, Wallet } from "lucide-react";
+import { SiShopify, SiVtex, SiWoocommerce } from "react-icons/si";
 import { owns, stats } from "@/content/data";
+
+const icons = { catalog: Boxes, wallet: Wallet, plug: PlugZap, tag: ScanLine } as const;
+const platforms = [
+  { name: "Shopify", Icon: SiShopify },
+  { name: "VTEX", Icon: SiVtex },
+  { name: "WooCommerce", Icon: SiWoocommerce },
+];
 
 export function Revi() {
   return (
     <section id="revi" className="wrap pb-24 pt-44 md:pb-32 md:pt-56">
-      <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16">
+      <h2 className="display text-5xl md:text-6xl">Na Revi desde 2025</h2>
+
+      <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 border-t-2 border-cobalt pt-8 lg:grid-cols-5">
+        {stats.map((s) => (
+          <div key={s.label}>
+            <dt className="display break-words text-4xl text-cobalt lg:text-[2.1rem] xl:text-4xl">{s.value}</dt>
+            <dd className="mt-3 text-sm leading-snug text-ink/70">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-20 grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16">
         <div>
-          <h2 className="display text-5xl md:text-6xl">Na Revi desde 2025</h2>
-          <ul className="mt-10 divide-y divide-rule border-y border-rule">
-            {stats.map((s) => (
-              <li key={s} className="py-5 text-2xl font-bold leading-tight tracking-tight md:text-[1.7rem]">{s}</li>
+          <ul className="space-y-7">
+            {owns.map((o) => {
+              const Icon = icons[o.icon as keyof typeof icons];
+              return (
+                <li key={o.title} className="flex gap-4">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky text-cobalt"><Icon size={22} strokeWidth={1.75} /></span>
+                  <div>
+                    <h3 className="text-xl font-bold tracking-tight">{o.title}</h3>
+                    <p className="mt-1 leading-relaxed text-ink/70">{o.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-6 text-ink/70">
+            {platforms.map(({ name, Icon }) => (
+              <li key={name} className="flex items-center gap-2 text-sm"><Icon size={20} aria-hidden />{name}</li>
             ))}
+            <li className="text-sm font-semibold text-ink">e mais de 30 integrações</li>
           </ul>
         </div>
         <figure>
@@ -26,15 +60,6 @@ export function Revi() {
           </figcaption>
         </figure>
       </div>
-
-      <dl className="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-        {owns.map((o) => (
-          <div key={o.title} className="border-t-2 border-cobalt pt-4">
-            <dt className="text-xl font-bold tracking-tight">{o.title}</dt>
-            <dd className="mt-2 leading-relaxed text-ink/70">{o.text}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

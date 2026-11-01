@@ -11,26 +11,26 @@ export const profile = {
   cv: "/pdf/Curriculo_Higor_Giovane_2024.pdf",
 };
 
-// Exemplo ilustrativo do fluxo que a Revi processa; não são dados reais de clientes.
 export const trace = [
-  { t: "14:02:11", ev: "pedido.pago", detail: "loja VTEX, pedido 48213" },
-  { t: "14:02:11", ev: "fila.recebido", detail: "bullmq, fila cashback" },
-  { t: "14:02:12", ev: "cashback.creditado", detail: "carteira do cliente atualizada" },
-  { t: "14:02:13", ev: "whatsapp.enviado", detail: "template pós-compra" },
+  { t: "14:02:11", ev: "pedido.pago", detail: "loja conectada" },
+  { t: "14:02:11", ev: "evento.publicado", detail: "fila de processamento" },
+  { t: "14:02:12", ev: "regra.aplicada", detail: "cliente elegível" },
+  { t: "14:02:13", ev: "mensagem.enviada", detail: "WhatsApp" },
 ];
 
-// Números em ordem de grandeza, sem detalhar regras internas da Revi.
 export const stats = [
-  "Milhões em receita gerada para mais de 100 empresas",
-  "Dezenas de milhões em créditos gerenciados",
-  "Milhares de transações por mês",
+  { value: "+100", label: "empresas atendidas pelos produtos que mantenho" },
+  { value: "+30", label: "integrações com plataformas e serviços sob minha gestão" },
+  { value: "Milhões", label: "em receita gerada para essas empresas" },
+  { value: "Dezenas de milhões", label: "em créditos gerenciados" },
+  { value: "Milhares", label: "de transações por mês" },
 ];
 
 export const owns = [
-  { title: "Catálogo", text: "Responsável pelo produto, da sincronização com as lojas ao WhatsApp." },
-  { title: "Cashback", text: "Responsável pelo produto, do crédito ao resgate." },
-  { title: "Integrações", text: "VTEX, Shopify e outras plataformas, por webhook e fila." },
-  { title: "Revi Tag", text: "O script que roda nas lojas e alimenta a plataforma com dados." },
+  { icon: "catalog", title: "Catálogo", text: "Responsável pelo produto, da sincronização com as lojas ao WhatsApp." },
+  { icon: "wallet", title: "Cashback", text: "Responsável pelo produto, do crédito ao resgate." },
+  { icon: "plug", title: "Integrações", text: "+30 plataformas e serviços conectados por webhook e fila." },
+  { icon: "tag", title: "Revi Tag", text: "O script que roda nas lojas e alimenta a plataforma com dados." },
 ];
 
 export type Job = {

@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { projects, stack, type Project } from "@/content/data";
+import { projects, type Project } from "@/content/data";
 
 function Media({ p, className = "" }: { p: Project; className?: string }) {
   const base = `aspect-video w-full rounded-md border border-rule bg-white object-cover object-top ${className}`;
@@ -43,15 +43,6 @@ export function Projects() {
         </div>
       </div>
 
-      <h3 className="mt-24 text-2xl font-bold tracking-tight">Com o que eu trabalho</h3>
-      <dl className="mt-6 grid gap-x-12 gap-y-5 sm:grid-cols-2">
-        {stack.map((g) => (
-          <div key={g.group} className="border-t border-rule pt-4">
-            <dt className="font-semibold">{g.group}</dt>
-            <dd className="mt-1 leading-relaxed text-ink/70">{g.items}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }
