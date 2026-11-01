@@ -28,11 +28,19 @@ function CodeBlock({ children }: { children?: ReactNode }) {
 }
 
 // ![legenda](/assets/blog/arquivo.jpg)  →  figura 1280x720 com legenda
+// Arquivos .mp4 viram vídeo mudo em loop, com o .jpg de mesmo nome como capa
 function Figure({ src, alt }: { src?: string | Blob; alt?: string }) {
   if (typeof src !== "string") return null;
+  const isVideo = src.endsWith(".mp4");
   return (
     <figure className="not-prose my-10">
+      {isVideo ? (
+        <video className="h-auto w-full rounded-lg border border-rule" autoPlay muted loop playsInline poster={src.replace(/\.mp4$/, ".jpg")} aria-label={alt}>
+          <source src={src} type="video/mp4" />
+        </video>
+      ) : (
       <Image src={src} alt={alt ?? ""} width={1280} height={720} className="h-auto w-full rounded-lg border border-rule" />
+      )}
       {alt && <figcaption className="mt-3 text-sm text-ink/60">{alt}</figcaption>}
     </figure>
   );
