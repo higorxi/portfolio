@@ -7,7 +7,7 @@ draft: true
 
 Tudo começou com meu irmão, [Victor Monteiro](https://www.linkedin.com/in/iamvictormt/). Ele trabalha com programação, é mais velho e tem bem mais experiência na área, e foi quem me auxiliou desde o começo. Quando eu estava terminando o ensino médio, foi por influência dele que comecei a dar os primeiros passos em software. Comecei pela stack que ele me passou, JavaScript e Angular, e fui a partir dali.
 
-Três anos depois, respondo por produtos que afetam centenas de milhares de pessoas no Brasil, por meio do e-commerce de uma plataforma que atende mais de 100 empresas. Este texto conta o caminho e o que cada etapa me ensinou.
+Três anos depois, respondo por produtos que afetam centenas de milhares de pessoas no Brasil, por meio do e-commerce de uma plataforma que atende centenas de empresas. Este texto conta o caminho e o que cada etapa me ensinou.
 
 ## 2023: aprender e fazer funcionar
 

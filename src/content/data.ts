@@ -25,18 +25,11 @@ export const logs = [
 ];
 
 export const stats = [
-  { value: "+100", label: "empresas atendidas pelos produtos que mantenho" },
+  { value: "10 → 65", label: "pessoas na empresa desde que entrei, e crescendo" },
   { value: "+30", label: "integrações com plataformas e serviços sob minha gestão" },
   { value: "Milhões", label: "em receita gerada para essas empresas" },
   { value: "Dezenas de milhões", label: "em créditos gerenciados" },
   { value: "Milhares", label: "de transações por mês" },
-];
-
-export const owns = [
-  { icon: "catalog", title: "Catálogo", text: "Responsável pelo produto, da sincronização com as lojas ao WhatsApp." },
-  { icon: "wallet", title: "Cashback", text: "Responsável pelo produto, do crédito ao resgate." },
-  { icon: "plug", title: "Integrações", text: "+30 plataformas e serviços conectados por webhook e fila." },
-  { icon: "tag", title: "Revi Tag", text: "O script que roda nas lojas e alimenta a plataforma com dados." },
 ];
 
 export type Job = {

@@ -48,7 +48,25 @@ body {
   animation: caret 1s steps(1) infinite;
 }
 
+@keyframes bubble { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+.bubble { animation: bubble 0.35s ease-out both; }
+
+/* Conector tracejado que "corre" entre as etapas */
+@keyframes dash-x { to { background-position: 16px 0; } }
+@keyframes dash-y { to { background-position: 0 16px; } }
+.flow-line {
+  background: repeating-linear-gradient(to bottom, #2536F0 0 6px, transparent 6px 12px);
+  animation: dash-y 0.8s linear infinite;
+}
+@media (min-width: 768px) {
+  .flow-line {
+    background: repeating-linear-gradient(to right, #2536F0 0 6px, transparent 6px 12px);
+    animation: dash-x 0.8s linear infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .bubble, .flow-line { animation: none; }
   html { scroll-behavior: auto; }
   .trace-line { opacity: 1; animation: none; }
   .trace-caret { animation: none; }

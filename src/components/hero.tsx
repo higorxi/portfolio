@@ -1,4 +1,6 @@
+import { CheckCircle2, Wallet } from "lucide-react";
 import { logs, profile } from "@/content/data";
+import { Parallax } from "./parallax";
 
 export function Hero() {
   return (
@@ -18,7 +20,20 @@ export function Hero() {
       </div>
 
       {/* O painel invade a seção seguinte: é o único momento "fora da grade" da página */}
-      <div className="wrap mt-12 translate-y-16 md:translate-y-20">
+      <div className="wrap relative mt-12 translate-y-16 md:translate-y-20">
+        {/* Cartões flutuantes, em escala diferente de scroll, como camadas de profundidade */}
+        <Parallax speed={0.16} className="absolute -top-24 right-10 z-10 hidden md:block">
+          <div className="-rotate-3 rounded-xl bg-white p-4 text-ink shadow-[0_20px_50px_-20px_rgba(10,13,36,0.6)]">
+            <p className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 size={18} className="text-cobalt" />Pedido sincronizado</p>
+            <p className="mt-1 text-xs text-ink/55">em menos de um segundo</p>
+          </div>
+        </Parallax>
+        <Parallax speed={0.1} className="absolute -top-8 right-60 z-10 hidden lg:block">
+          <div className="rotate-2 rounded-xl bg-white p-4 text-ink shadow-[0_20px_50px_-20px_rgba(10,13,36,0.6)]">
+            <p className="flex items-center gap-2 text-sm font-semibold"><Wallet size={18} className="text-signal" />Cashback creditado</p>
+            <p className="mt-1 text-xs text-ink/55">carteira atualizada</p>
+          </div>
+        </Parallax>
         <figure className="overflow-hidden rounded-lg bg-ink shadow-[0_30px_80px_-30px_rgba(10,13,36,0.7)]" aria-label="Exemplo ilustrativo de logs">
           <div className="flex items-center gap-1.5 border-b border-white/10 px-5 py-3" aria-hidden>
             <span className="size-2.5 rounded-full bg-white/20" /><span className="size-2.5 rounded-full bg-white/20" /><span className="size-2.5 rounded-full bg-white/20" />
