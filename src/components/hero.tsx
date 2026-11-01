@@ -1,4 +1,4 @@
-import { profile, trace } from "@/content/data";
+import { logs, profile } from "@/content/data";
 
 export function Hero() {
   return (
@@ -19,13 +19,19 @@ export function Hero() {
 
       {/* O painel invade a seção seguinte: é o único momento "fora da grade" da página */}
       <div className="wrap mt-12 translate-y-16 md:translate-y-20">
-        <figure className="overflow-hidden rounded-lg bg-ink shadow-[0_30px_80px_-30px_rgba(10,13,36,0.7)]">
-          <ol className="space-y-3 p-5 font-mono text-[13px] leading-snug md:p-8 md:text-[15px]">
-            {trace.map((l, i) => (
-              <li key={l.ev} className="trace-line grid grid-cols-[4.5rem_1fr] gap-x-4 md:grid-cols-[6rem_14rem_1fr]" style={{ "--i": i } as React.CSSProperties}>
-                <span className="text-signal">{l.t}</span>
-                <span className="text-white">{l.ev}</span>
-                <span className="col-start-2 text-[#8C95C9] md:col-start-auto">{l.detail}</span>
+        <figure className="overflow-hidden rounded-lg bg-ink shadow-[0_30px_80px_-30px_rgba(10,13,36,0.7)]" aria-label="Exemplo ilustrativo de logs">
+          <div className="flex items-center gap-1.5 border-b border-white/10 px-5 py-3" aria-hidden>
+            <span className="size-2.5 rounded-full bg-white/20" /><span className="size-2.5 rounded-full bg-white/20" /><span className="size-2.5 rounded-full bg-white/20" />
+            <span className="ml-3 font-mono text-xs text-[#8C95C9]">logs</span>
+          </div>
+          <ol className="space-y-2 overflow-x-auto p-5 font-mono text-[12px] leading-snug md:p-6 md:text-[13px]">
+            {logs.map((l, i) => (
+              <li key={l.t} className="trace-line flex min-w-max gap-x-4 whitespace-nowrap" style={{ "--i": i } as React.CSSProperties}>
+                <span className="text-[#8C95C9]">{l.t}</span>
+                <span className={`w-10 ${l.level === "WARN" ? "text-signal" : "text-white/50"}`}>{l.level}</span>
+                <span className="w-16 text-white">{l.svc}</span>
+                <span className="w-60 text-white/90 md:w-72">{l.msg}</span>
+                <span className="text-[#8C95C9]">{l.meta}</span>
               </li>
             ))}
             <li aria-hidden className="trace-caret text-signal">_</li>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Markdown from "react-markdown";
+import { PostBody } from "@/components/blog/post-body";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { formatDate, getPost, getPosts } from "@/lib/posts";
@@ -25,7 +25,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           <p className="text-sm text-ink/50">{formatDate(post.date)}</p>
           <h1 className="display mt-2 text-4xl md:text-6xl">{post.title}</h1>
           <div className="prose prose-lg mt-10 max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-cobalt prose-code:before:content-none prose-code:after:content-none prose-pre:bg-ink">
-            <Markdown>{post.body}</Markdown>
+            <PostBody>{post.body}</PostBody>
           </div>
         </article>
       </main>

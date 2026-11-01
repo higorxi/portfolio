@@ -11,11 +11,16 @@ export const profile = {
   cv: "/pdf/Curriculo_Higor_Giovane_2024.pdf",
 };
 
-export const trace = [
-  { t: "14:02:11", ev: "pedido.pago", detail: "loja conectada" },
-  { t: "14:02:11", ev: "evento.publicado", detail: "fila de processamento" },
-  { t: "14:02:12", ev: "regra.aplicada", detail: "cliente elegível" },
-  { t: "14:02:13", ev: "mensagem.enviada", detail: "WhatsApp" },
+// Fluxo ilustrativo e genérico: não representa dados nem regras reais.
+export const logs = [
+  { t: "14:02:11.204", level: "INFO", svc: "webhook", msg: "pedido.pago recebido", meta: "id=ord_8f21" },
+  { t: "14:02:11.231", level: "INFO", svc: "fila", msg: "job enfileirado", meta: "sync-pedido" },
+  { t: "14:02:11.870", level: "INFO", svc: "sync", msg: "pedido sincronizado", meta: "12 itens" },
+  { t: "14:02:12.015", level: "WARN", svc: "polling", msg: "webhook ausente, reconciliando", meta: "janela=15min" },
+  { t: "14:02:12.340", level: "INFO", svc: "credito", msg: "crédito aplicado", meta: "carteira atualizada" },
+  { t: "14:02:12.402", level: "INFO", svc: "resgate", msg: "débito registrado", meta: "saldo ok" },
+  { t: "14:02:13.118", level: "INFO", svc: "mensagem", msg: "template enviado", meta: "canal=whatsapp" },
+  { t: "14:02:13.560", level: "INFO", svc: "fila", msg: "3 jobs processados", meta: "0 falhas" },
 ];
 
 export const stats = [
