@@ -25,9 +25,8 @@ export const logs = [
 ];
 
 export const stats = [
-  { value: "10 → 65", label: "pessoas na empresa desde que entrei, e crescendo" },
   { value: "+30", label: "integrações com plataformas e serviços sob minha gestão" },
-  { value: "Milhões", label: "em receita gerada para essas empresas" },
+  { value: "Milhões", label: "em receita gerada para os clientes da plataforma" },
   { value: "Dezenas de milhões", label: "em créditos gerenciados" },
   { value: "Milhares", label: "de transações por mês" },
 ];

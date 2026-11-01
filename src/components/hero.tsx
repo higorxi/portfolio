@@ -1,5 +1,5 @@
 import { CheckCircle2, Wallet } from "lucide-react";
-import { logs, profile } from "@/content/data";
+import { logs, profile, stats } from "@/content/data";
 import { Parallax } from "./parallax";
 
 export function Hero() {
@@ -19,8 +19,19 @@ export function Hero() {
         </div>
       </div>
 
+      <div className="wrap">
+        <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/30 pt-6 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt className="display text-3xl md:text-4xl">{s.value}</dt>
+              <dd className="mt-1.5 text-sm text-white/75">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
       {/* O painel invade a seção seguinte: é o único momento "fora da grade" da página */}
-      <div className="wrap relative mt-12 translate-y-16 md:translate-y-20">
+      <div className="wrap relative mt-14 translate-y-16 md:translate-y-24">
         {/* Cartões flutuantes, em escala diferente de scroll, como camadas de profundidade */}
         <Parallax speed={0.16} className="absolute -top-24 right-10 z-10 hidden md:block">
           <div className="-rotate-3 rounded-xl bg-white p-4 text-ink shadow-[0_20px_50px_-20px_rgba(10,13,36,0.6)]">
