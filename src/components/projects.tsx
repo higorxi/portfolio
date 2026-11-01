@@ -38,7 +38,6 @@ export function Projects() {
                 </h3>
                 <p className="mt-2 max-w-[56ch] leading-relaxed text-ink/75">{p.text}</p>
                 <p className="mt-2 text-sm text-ink/55">{p.stack}</p>
-                {p.offline && <p className="mt-1 text-sm font-medium text-signal">Fora do ar no momento, mostro a demonstração gravada.</p>}
                 <Media p={p} className="mt-5 md:hidden" />
               </Row>
             </li>

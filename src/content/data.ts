@@ -108,6 +108,13 @@ export const projects: Project[] = [
     url: "https://quadra-connect-admin.vercel.app",
   },
   {
+    title: "Dono Rico",
+    text: "Freela: integrações com WhatsApp e emissão de nota fiscal.",
+    stack: "Integrações, WhatsApp, nota fiscal",
+    image: "/assets/projects/donorico.jpg",
+    url: "https://itotembr.com/",
+  },
+  {
     title: "UCash",
     text: "App de conversão de crédito com pagamento. Mobile, API e versão web.",
     stack: "React Native, Expo, Node.js, Express, Azure, Docker",
@@ -139,12 +146,12 @@ export const others = [
 ];
 
 export const tools = [
-  { icon: "docs", name: "APIs de terceiros", text: "Leio a documentação de plataformas e serviços e transformo em integrações estáveis, tratando autenticação, limites de taxa e falhas." },
-  { icon: "observability", name: "Grafana", text: "Observabilidade com dashboards e alertas, para saber que algo quebrou antes de o cliente perceber." },
-  { icon: "data", name: "BigQuery", text: "Análise dos eventos que a Revi Tag captura nas lojas, em escala de dados." },
-  { icon: "pubsub", name: "Pub/Sub", text: "Mensageria para desacoplar quem produz o evento de quem o processa, junto com BullMQ e RabbitMQ." },
+  { icon: "docs", name: "APIs de terceiros", text: "Leitura de documentação de plataformas e serviços para construir integrações." },
+  { icon: "observability", name: "Grafana", text: "Observabilidade com dashboards e alertas, usada para acompanhar a saúde dos serviços." },
+  { icon: "data", name: "BigQuery", text: "Análise de grandes volumes de dados de eventos." },
+  { icon: "pubsub", name: "Pub/Sub", text: "Mensageria para desacoplar quem produz o evento de quem o processa, também com BullMQ e RabbitMQ." },
   { icon: "containers", name: "AWS ECS", text: "Serviços em contêineres com deploy automatizado, Docker e CI/CD." },
-  { icon: "safe", name: "Mudanças seguras", text: "O código roda em centenas de lojas ao mesmo tempo. Planejo cada mudança para não quebrar nenhuma: testes, compatibilidade com o que já está no ar e monitoramento depois do deploy." },
+  { icon: "safe", name: "Mudanças seguras", text: "Mudanças planejadas para não quebrar quem já usa o sistema: testes, compatibilidade com o que está no ar e monitoramento depois do deploy." },
 ];
 
 export const stack = [
