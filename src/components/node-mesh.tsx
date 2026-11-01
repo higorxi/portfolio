@@ -6,23 +6,18 @@ const H = 52;
 type N = { id: string; name: string; sub: string; Icon: LucideIcon; x: number; y: number; ping?: number };
 
 const nodes: N[] = [
-{ id: "a", name: "Loja", sub: "carrinho criado", Icon: Store, x: 1250, y: 90, ping: 0 },
-  { id: "b", name: "Gateway", sub: "evento recebido", Icon: Bell, x: 950, y: 60, ping: 1.44 },
-  { id: "c", name: "Fila", sub: "aguardando", Icon: Layers, x: 1250, y: 250, ping: 3.44 },
-  { id: "d", name: "Processador", sub: "processando", Icon: Cog, x: 1330, y: 490, ping: 5.44 },
-  { id: "f", name: "Mensageria", sub: "mensagem pronta", Icon: Send, x: 980, y: 590, ping: 7.44 },
-  { id: "g", name: "Cliente", sub: "mensagem recebida", Icon: Smartphone, x: 1330, y: 760, ping: 9.44 },
+{ id: "a", name: "Loja", sub: "carrinho criado", Icon: Store, x: 0, y: 20, ping: 0 },
+  { id: "b", name: "Gateway", sub: "evento recebido", Icon: Bell, x: 190, y: 110, ping: 1.44 },
+  { id: "c", name: "Fila", sub: "aguardando", Icon: Layers, x: 380, y: 20, ping: 3.44 },
+  { id: "d", name: "Processador", sub: "processando", Icon: Cog, x: 570, y: 110, ping: 5.44 },
+  { id: "f", name: "Mensageria", sub: "mensagem pronta", Icon: Send, x: 760, y: 20, ping: 7.44 },
+  { id: "g", name: "Cliente", sub: "mensagem recebida", Icon: Smartphone, x: 950, y: 110, ping: 9.44 },
 ];
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
 // Liga a porta lateral mais próxima do destino com uma curva suave.
 function link(from: string, to: string) {
   const a = byId[from], b = byId[to];
-  if (Math.abs(a.x - b.x) < 120) {
-    // quase na mesma coluna: sai e volta pela porta direita, curvando para fora
-    const xa = a.x + W, xb = b.x + W, out = 90;
-    return `M${xa} ${a.y + H / 2} C${xa + out} ${a.y + H / 2} ${xb + out} ${b.y + H / 2} ${xb} ${b.y + H / 2}`;
-  }
   const right = b.x + W / 2 > a.x + W / 2;
   const x1 = right ? a.x + W : a.x, y1 = a.y + H / 2;
   const x2 = right ? b.x : b.x + W, y2 = b.y + H / 2;
@@ -35,7 +30,9 @@ const extra = [["a", "c"], ["b", "d"], ["c", "f"], ["d", "g"]];
 
 export function NodeMesh() {
   return (
-    <svg aria-hidden viewBox="0 0 1500 900" preserveAspectRatio="xMaxYMid slice" className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full md:block">
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-8 -z-10 hidden md:block">
+    <div className="wrap">
+    <svg viewBox="0 0 1100 190" overflow="visible" className="h-auto w-full">
       <g fill="none" stroke="rgba(255,255,255,0.28)" strokeDasharray="3 7" strokeLinecap="round">
         {[...journey, ...extra].map(([f, t]) => <path key={f + t} d={link(f, t)} />)}
       </g>
@@ -60,5 +57,7 @@ export function NodeMesh() {
         </g>
       ))}
     </svg>
+    </div>
+    </div>
   );
 }

@@ -16,8 +16,9 @@ export function Hero() {
     <section className="relative isolate bg-cobalt pb-0 pt-16 text-white md:pt-24">
       <Backdrop />
       <NodeMesh />
-      <div className="wrap">
-        <h1 className="display text-[clamp(2.4rem,8.2vw,7.5rem)]">
+      <div className="wrap md:mt-[7rem]">
+       <div className="glass rounded-[2rem] px-6 py-8 ring-1 ring-white/30 md:px-12 md:py-12">
+        <h1 className="display text-[clamp(2.4rem,6.4vw,6.2rem)]">
           <span className="block">A compra vira evento.</span>
           <span className="block">O evento vira recompra.</span>
         </h1>
@@ -28,9 +29,7 @@ export function Hero() {
             <a href="#contato" className="rounded-full border border-white/50 px-6 py-3 font-semibold transition-colors hover:bg-white/10">Falar comigo</a>
           </div>
         </div>
-      </div>
 
-      <div className="wrap">
         <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/30 pt-6 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>
@@ -39,6 +38,7 @@ export function Hero() {
             </div>
           ))}
         </dl>
+       </div>
       </div>
 
       {/* O painel invade a seção seguinte: é o único momento "fora da grade" da página */}

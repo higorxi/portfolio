@@ -94,6 +94,14 @@ body {
   1.5%, 5% { stroke: #FF6B2C; stroke-width: 2; fill: rgba(255,255,255,0.3); }
 }
 .mesh-card { animation: mesh-ping 12s ease-out infinite both; }
-@keyframes mesh-wake { 0%, 8%, 100% { opacity: 0.8; } 1.5%, 5% { opacity: 1; } }
-.mesh-node { opacity: 0.8; animation: mesh-wake 12s ease-out infinite both; }
+@keyframes mesh-wake { 0%, 8%, 100% { opacity: 0.9; } 1.5%, 5% { opacity: 1; } }
+.mesh-node { opacity: 0.9; animation: mesh-wake 12s ease-out infinite both; }
 @media (prefers-reduced-motion: reduce) { .mesh-packet, .mesh-peer { display: none; } .mesh-card, .mesh-node { animation: none; } }
+
+/* Vidro líquido: desfoca o que passa por trás e acende a borda superior */
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.1));
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.12), 0 30px 60px -30px rgba(10,13,36,0.5);
+}
